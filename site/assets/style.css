@@ -357,3 +357,5 @@ figure.rev{margin:0}
 .why li{padding:.2rem 0 .2rem 1.4rem;position:relative}
 .why li::before{content:"";position:absolute;left:0;top:.75rem;width:.55rem;height:.55rem;border-radius:50%;background:var(--sage)}
 @media (max-width:560px){.cal-ms{grid-template-columns:1fr}.cal-sum .btn{margin-left:0}}
+.cal-est{flex-basis:100%;font-size:.92rem;color:var(--muted);line-height:1.5}
+.cal-est b{color:var(--navy)}

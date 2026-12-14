@@ -172,6 +172,19 @@
     });
     return availPromise;
   }
+  var EST_URL = AVAIL_URL.replace("action=avail", "action=estimate");
+  function money(n) { return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function estimate(home, a, b, dogs) {
+    return fetch(EST_URL + "&home=" + encodeURIComponent(home) + "&in=" + a + "&out=" + b + "&dogs=" + (dogs || 0))
+      .then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok) throw new Error("estimate"); return j; });
+  }
+  function estText(q) {
+    var parts = q.groups.map(function (g) { return g.n + (g.n === 1 ? " night" : " nights") + " at " + money(g.rate) + " (" + g.label + ")"; });
+    parts.push("cleaning " + money(q.cleaning));
+    if (q.pet) parts.push("pet fee " + money(q.pet));
+    parts.push("hotel taxes " + money(q.tax));
+    return parts.join(", ");
+  }
   function ymd(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function parseYmd(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(s, n) { var d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); }
@@ -219,7 +232,8 @@
       if (sel.a && sel.b) {
         var n2 = nightsBetween(sel.a, sel.b);
         summary = "<b>" + pretty(sel.a) + " to " + pretty(sel.b) + "</b> · " + n2 + (n2 === 1 ? " night" : " nights") +
-          ' · open on our calendar <a class="btn btn-primary btn-sm" href="' + link() + '">Request these dates</a>';
+          ' · open on our calendar <a class="btn btn-primary btn-sm" href="' + link() + '">Request these dates</a>' +
+          '<span class="cal-est">Working out your total&hellip;</span>';
       } else if (sel.a) {
         summary = "Check-in " + pretty(sel.a) + ". Now pick your check-out day.";
       } else {
@@ -231,6 +245,15 @@
         '<p class="cal-sum" aria-live="polite">' + summary + "</p>" +
         '<p class="cal-key"><span class="k open"></span>Open <span class="k booked"></span>Booked · Updated hourly. We confirm every request by email.</p>';
       if (bookBtn) bookBtn.setAttribute("href", link());
+      if (sel.a && sel.b) {
+        var want = sel.a + sel.b;
+        estimate(home, sel.a, sel.b, 0).then(function (q) {
+          var el = box.querySelector(".cal-est");
+          if (!el || sel.a + sel.b !== want) return;
+          el.innerHTML = "<b>Estimated total " + money(q.total) + "</b>: " + estText(q) +
+            ". Dogs add $25 each plus tax. No booking-site service fee. We confirm the exact total by email.";
+        }).catch(function () { var el = box.querySelector(".cal-est"); if (el) el.textContent = "We'll send your total by email."; });
+      }
     }
     box.addEventListener("click", function (e) {
       var t = e.target;
@@ -263,9 +286,17 @@
         note.className = "full avail-note " + (open ? "open" : "taken");
         note.textContent = open ? "Good news: those dates are open on our calendar right now."
           : "Those dates overlap a booking we already have. Send them anyway if you're flexible, or try other dates.";
+        if (open && keys.length === 1) {
+          var dogs = parseInt((form.elements["pets"] || {}).value, 10) || 0;
+          estimate(keys[0], a, b, dogs).then(function (q) {
+            if (arr.value !== a || dep.value !== b) return;
+            note.textContent = "Good news: those dates are open. Estimated total " + money(q.total) + " (" + estText(q) +
+              "). No booking-site service fee; we confirm the exact total by email.";
+          }).catch(function () {});
+        }
       }).catch(function () { note.textContent = ""; });
     };
-    ["stay", "arrive", "depart"].forEach(function (k) { if (form.elements[k]) form.elements[k].addEventListener("change", check); });
+    ["stay", "arrive", "depart", "pets"].forEach(function (k) { if (form.elements[k]) form.elements[k].addEventListener("change", check); });
     check();
   }
 })();
