@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-14",
+  "rule": "Direct rates sit about 10% under each home's listing price. Season keys match the sync script's SEASONS. Cleaning is per stay. The weekly vanhornstays monitor updates the Evolve homes; Colee is set from Airbnb by hand.",
+  "homes": {
+    "colee-hammock-canal-home": {
+      "rate": { "regular": 140, "high": 250, "holiday": 315 },
+      "cleaning": 100,
+      "listing": { "source": "airbnb", "url": "https://www.airbnb.com/rooms/1005110515500436097", "checked": "2026-12-14",
+        "samples": [ "May 10-13 2027: $581.25 for 3 nights before taxes (after host discount)", "Feb 10-13 2027: $949 for 3 nights" ] }
+    },
+    "canal-front-gazebo-condo": {
+      "rate": { "regular": 170, "high": 235, "holiday": 300 },
+      "cleaning": 110,
+      "listing": { "source": "evolve", "url": "https://evolve.com/vacation-rentals/us/fl/fort-lauderdale/471844", "avgNightly": 215, "checked": "2026-12-14" }
+    },
+    "shadyside-suite-a": {
+      "rate": { "low": 140, "regular": 170, "high": 215, "holiday": 235 },
+      "cleaning": 90,
+      "listing": { "source": "evolve", "url": "https://evolve.com/vacation-rentals/us/pa/pittsburgh/466977", "avgNightly": 205, "checked": "2026-12-14" }
+    },
+    "shadyside-suite-b": {
+      "rate": { "low": 115, "regular": 145, "high": 185, "holiday": 200 },
+      "cleaning": 85,
+      "listing": { "source": "evolve", "url": "https://evolve.com/vacation-rentals/us/pa/pittsburgh/466978", "avgNightly": 174, "checked": "2026-12-14" }
+    }
+  }
+}
