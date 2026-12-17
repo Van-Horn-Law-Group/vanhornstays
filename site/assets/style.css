@@ -359,3 +359,13 @@ figure.rev{margin:0}
 @media (max-width:560px){.cal-ms{grid-template-columns:1fr}.cal-sum .btn{margin-left:0}}
 .cal-est{flex-basis:100%;font-size:.92rem;color:var(--muted);line-height:1.5}
 .cal-est b{color:var(--navy)}
+
+/* Cleaning schedule (crew page) */
+.crew-tabs{display:flex;gap:.5rem;margin:0 0 1.2rem}
+.crew-ul{list-style:none;padding:0;margin:0 0 .6rem;display:grid;gap:.5rem}
+.crew-li{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem}
+.crew-li.same{border-color:var(--clay)}
+.crew-d{font-weight:600;color:var(--navy)}
+.crew-li .tag{display:inline-block;background:var(--clay);color:#fff;font-size:.75rem;border-radius:999px;padding:.1rem .55rem;margin-left:.3rem;vertical-align:1px}
+.crew-sub{margin-top:1.6rem}
+@media (max-width:560px){.crew-li{grid-template-columns:1fr;gap:.2rem}}
