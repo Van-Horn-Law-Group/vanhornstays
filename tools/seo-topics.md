@@ -4,7 +4,7 @@ The monthly SEO task writes the first unchecked topic as a guide page under site
 with the date and the URL. Add new topics at the bottom. Each guide links to the homes it is written for.
 
 ## Fort Lauderdale (Colee Hammock Canal Home, Canal-Front Gazebo Condo)
-- [ ] Dog-friendly Fort Lauderdale: beaches, parks and patios near Las Olas | homes: colee-hammock-canal-home, canal-front-gazebo-condo
+- [x] Dog-friendly Fort Lauderdale: beaches, parks and patios near Las Olas | homes: colee-hammock-canal-home, canal-front-gazebo-condo | published 2026-12-17: https://vanhornstays.com/guides/dog-friendly-fort-lauderdale/
 - [ ] Staying near Port Everglades before or after a cruise | homes: colee-hammock-canal-home, canal-front-gazebo-condo
 - [ ] Things to do within walking distance of Las Olas Boulevard | homes: colee-hammock-canal-home, canal-front-gazebo-condo
 - [ ] A family weekend in Fort Lauderdale with kids | homes: colee-hammock-canal-home, canal-front-gazebo-condo
