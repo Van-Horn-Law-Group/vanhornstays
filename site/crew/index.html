@@ -7,107 +7,119 @@
 <meta name="description" content="Cleaning schedule for the Van Horn Stays crews.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://vanhornstays.com/crew/">
-
-<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f3b4d">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=crew1">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=crew2">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header always-solid">
-  <div class="container bar">
-    <a class="brand" href="/" aria-label="Van Horn Stays home">Van Horn Stays<small>Fort Lauderdale · Pittsburgh</small></a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="/#stays">Our stays</a>
-      <a href="/fort-lauderdale/">Fort Lauderdale</a>
-      <a href="/pittsburgh/">Pittsburgh</a>
-      <a href="/#hosts">About us</a>
-      <a class="btn btn-primary btn-sm" href="/contact/">Book direct</a>
-    </nav>
-    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
-  </div>
+<body class="crew-page">
+<header class="crew-top">
+  <div class="container"><span class="brand">Van Horn Stays</span><span class="crew-top-sub">Cleaning schedule</span></div>
 </header>
-<main id="main">
-<section class="section"><div class="container">
-  <div class="section-head"><h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Cleaning schedule</h1>
-  <p class="lede">Every checkout, updated every hour from our booking calendars. Guests check out by 11 AM and the next guests can arrive at 3 PM. A same-day turnover means new guests arrive that afternoon.</p></div>
-  <div class="crew-tabs" role="tablist">
-    <button type="button" class="btn btn-sm crew-tab" data-crew="fort-lauderdale">Fort Lauderdale</button>
-    <button type="button" class="btn btn-sm crew-tab" data-crew="pittsburgh">Pittsburgh</button>
-  </div>
-  <div id="crew-list" aria-live="polite"><p class="small">Loading the schedule&hellip;</p></div>
-  <div class="box crew-sub">
-    <h3>Put it on your phone</h3>
-    <p>Add your crew's calendar once and new cleanings show up on their own, with a reminder the evening before.</p>
-    <p><a class="btn btn-primary btn-sm" id="sub-apple" href="#">iPhone or Outlook</a> <a class="btn btn-line btn-sm" id="sub-google" href="#" target="_blank" rel="noopener">Google Calendar</a></p>
-    <p class="small">Problem at a home, or need to swap a day? Text or email Gabriela.</p>
-  </div>
-</div></section>
+<main id="main" class="container crew-main">
+
+  <!-- Shown when the link has no crew in it -->
+  <section id="pick" hidden>
+    <h1>Which homes do you clean?</h1>
+    <p class="crew-big"><a class="btn btn-primary crew-wide" href="?crew=fort-lauderdale">Fort Lauderdale</a></p>
+    <p class="crew-big"><a class="btn btn-primary crew-wide" href="?crew=pittsburgh">Pittsburgh</a></p>
+  </section>
+
+  <section id="crew" hidden>
+    <h1 id="crew-title">Your cleanings</h1>
+
+    <div class="crew-rules">
+      <p><b>11 AM</b> Guests are out. Start cleaning.</p>
+      <p><b>3 PM</b> New guests can arrive. Be done by then.</p>
+      <p><span class="crew-tag">SAME DAY</span> New guests arrive that afternoon. Finish by 3 PM.</p>
+    </div>
+
+    <div class="crew-phone">
+      <h2>Get reminders on your phone</h2>
+      <p class="crew-note">Do this one time. Every cleaning goes on your phone's calendar with a reminder the night before. New ones add themselves.</p>
+      <ol class="crew-steps">
+        <li>Tap this button:<br><a class="btn btn-primary crew-wide" id="sub-main" href="#">Add to my calendar</a></li>
+        <li id="step2">Your phone asks to subscribe. Tap <b>Subscribe</b>, then <b>Done</b>.</li>
+        <li>That's it. You're all set.</li>
+      </ol>
+      <p class="small" id="sub-other-wrap"><a id="sub-other" href="#">Using a different kind of phone? Tap here instead.</a></p>
+    </div>
+
+    <h2 class="crew-h2">Coming up</h2>
+    <div id="crew-list" aria-live="polite"><p>Loading the schedule&hellip;</p></div>
+
+    <div class="crew-help">
+      <p><b>Questions or a problem at a home?</b><br>Call or text Gaby.</p>
+    </div>
+
+    <p class="small crew-switch"><a id="switch" href="#"></a></p>
+  </section>
 </main>
-<footer class="site-footer">
-  <div class="container">
-    <div class="grid">
-      <div>
-        <a class="brand" href="/">Van Horn Stays</a>
-        <p>Vacation rentals in Fort Lauderdale and Pittsburgh, hosted by Gabriela and Chad Van Horn.</p>
-      </div>
-      <div><h4>Our stays</h4><a href="/stays/colee-hammock-canal-home/">Colee Hammock Canal Home</a><a href="/stays/canal-front-gazebo-condo/">Canal-Front Gazebo Condo</a><a href="/stays/shadyside-suite-a/">Shadyside Suite A</a><a href="/stays/shadyside-suite-b/">Shadyside Suite B</a></div>
-      <div><h4>Explore</h4><a href="/fort-lauderdale/">Fort Lauderdale</a><a href="/pittsburgh/">Pittsburgh</a><a href="/contact/">Contact us</a></div>
-      <div><h4>Registration</h4><p>Fort Lauderdale vacation rental registration VR-22060075 (Canal-Front Gazebo Condo).</p></div>
-    </div>
-    <div class="fine">
-      <span>&copy; 2026 Van Horn Stays. All rights reserved.</span>
-      <span>Van Horn Stays is an independent vacation-rental brand. The Canal-Front Gazebo Condo and Shadyside Suites are managed in partnership with Evolve Vacation Rental. Airbnb and Evolve are trademarks of their owners.</span>
-    </div>
-  </div>
-</footer>
-<script>window.VHS_MAIL=["Y3ZobGF3QGdtYWlsLmNvbQ==", "Z2FieTA0MjBAbGl2ZS5jb20="];</script>
-<script src="/assets/main.js" defer></script>
 <script>
 (function () {
   var EXEC = "https://script.google.com/macros/s/AKfycbyWxgv5m19IJfDjoXHeRwkxRW6liG9yZ8MSnsXT_yd-hH_RoXGGQwZuTjm34zhuRwqy/exec";
-  var params = new URLSearchParams(location.search), crew = params.get("crew") === "pittsburgh" ? "pittsburgh" : "fort-lauderdale", data = null;
-  function pretty(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function draw() {
-    Array.prototype.forEach.call(document.querySelectorAll(".crew-tab"), function (b) {
-      var on = b.getAttribute("data-crew") === crew;
-      b.className = "btn btn-sm crew-tab " + (on ? "btn-primary" : "btn-line");
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    var feed = EXEC + "?action=crewics&crew=" + crew;
-    document.getElementById("sub-apple").href = feed.replace(/^https:/, "webcal:");
-    document.getElementById("sub-google").href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(feed.replace(/^https:/, "webcal:"));
-    var box = document.getElementById("crew-list");
-    if (!data) return;
-    var list = data.crews[crew] || [];
-    if (!list.length) { box.innerHTML = '<p>No cleanings on the calendar right now.</p>'; return; }
-    var html = '<ul class="crew-ul">';
-    list.forEach(function (c) {
-      html += '<li class="crew-li' + (c.sameDay ? ' same' : '') + '"><div class="crew-d">' + esc(pretty(c.date)) + '</div><div><b>' + esc(c.name) + '</b>' +
-        (c.sameDay ? ' <span class="crew-tag">Same-day turnover</span>' : '') + '<br><span class="small">Checkout 11 AM. ' +
-        (c.sameDay ? 'Next guests arrive 3 PM today.' : c.next ? 'Next guests ' + esc(pretty(c.next)) + '.' : 'Nothing booked after yet.') +
-        (c.owner ? ' Owner or direct stay.' : '') + '</span></div></li>';
-    });
-    box.innerHTML = html + '</ul><p class="small">Updated ' + (data.at ? new Date(data.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "hourly") + '.</p>';
+  var CITY = { "fort-lauderdale": "Fort Lauderdale", "pittsburgh": "Pittsburgh" };
+  var raw = new URLSearchParams(location.search).get("crew");
+  var crew = CITY[raw] ? raw : null;
+
+  if (!crew) { document.getElementById("pick").hidden = false; return; }
+  document.getElementById("crew").hidden = false;
+  document.getElementById("crew-title").textContent = CITY[crew] + " cleanings";
+  document.title = CITY[crew] + " Cleanings | Van Horn Stays";
+  var other = crew === "pittsburgh" ? "fort-lauderdale" : "pittsburgh";
+  var sw = document.getElementById("switch");
+  sw.href = "?crew=" + other; sw.textContent = "Looking for " + CITY[other] + "? Tap here.";
+
+  // Calendar buttons: one big button for this phone, a small link for anything else
+  var webcal = (EXEC + "?action=crewics&crew=" + crew).replace(/^https:/, "webcal:");
+  var appleUrl = webcal;
+  var googleUrl = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(webcal);
+  var android = /android/i.test(navigator.userAgent);
+  var main = document.getElementById("sub-main"), alt = document.getElementById("sub-other");
+  if (android) {
+    main.href = googleUrl; main.target = "_blank"; main.rel = "noopener";
+    document.getElementById("step2").innerHTML = "Google Calendar opens. Tap <b>Add</b>. (Sign in to your Google account if it asks.)";
+    alt.href = appleUrl;
+  } else {
+    main.href = appleUrl;
+    alt.href = googleUrl; alt.target = "_blank"; alt.rel = "noopener";
   }
-  document.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest(".crew-tab") : null;
-    if (!t) return;
-    crew = t.getAttribute("data-crew");
-    history.replaceState(null, "", "?crew=" + crew);
-    draw();
-  });
-  draw();
-  fetch(EXEC + "?action=cleanings").then(function (r) { return r.json(); }).then(function (j) { data = j; draw(); })
-    .catch(function () { document.getElementById("crew-list").innerHTML = '<p>The schedule did not load. Try again in a minute.</p>'; });
+
+  function day(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function label(s) {
+    var d = day(s), t = new Date(); t.setHours(0, 0, 0, 0);
+    var diff = Math.round((d - t) / 86400000);
+    var full = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    if (diff === 0) return { big: "TODAY", small: full };
+    if (diff === 1) return { big: "TOMORROW", small: full };
+    return { big: d.toLocaleDateString("en-US", { weekday: "long" }), small: d.toLocaleDateString("en-US", { month: "long", day: "numeric" }) };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function draw(data) {
+    var box = document.getElementById("crew-list");
+    var list = (data.crews && data.crews[crew]) || [];
+    if (!list.length) { box.innerHTML = "<p>No cleanings on the calendar right now.</p>"; return; }
+    var html = "", month = "";
+    list.forEach(function (c) {
+      var m = day(c.date).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      if (m !== month) { if (month) html += "</ul>"; html += '<h3 class="crew-month">' + esc(m) + '</h3><ul class="crew-ul">'; month = m; }
+      var l = label(c.date);
+      var when = c.sameDay ? "<b>Clean 11 AM to 3 PM.</b> New guests arrive at 3 PM."
+        : "Clean after 11 AM. " + (c.next ? "Next guests: " + esc(day(c.next).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })) + "."
+        : "No next guests booked yet.");
+      html += '<li class="crew-li' + (c.sameDay ? " same" : "") + '">' +
+        '<div class="crew-d"><span class="crew-d-big">' + esc(l.big) + '</span><span class="crew-d-small">' + esc(l.small) + '</span></div>' +
+        '<div class="crew-what"><span class="crew-home">' + esc(c.name) + '</span>' + (c.sameDay ? ' <span class="crew-tag">SAME DAY</span>' : "") +
+        '<span class="crew-next">' + when + '</span></div></li>';
+    });
+    box.innerHTML = html + "</ul><p class=\"small\">This list updates by itself every hour.</p>";
+  }
+  fetch(EXEC + "?action=cleanings").then(function (r) { return r.json(); }).then(draw)
+    .catch(function () { document.getElementById("crew-list").innerHTML = "<p>The schedule did not load. Close this page and open the link again in a minute.</p>"; });
 })();
 </script>
-
 </body>
 </html>
