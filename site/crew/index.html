@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=crew2">
+<link rel="stylesheet" href="/assets/style.css?v=crew3">
 </head>
 <body class="crew-page">
 <header class="crew-top">
@@ -46,6 +46,10 @@
       </ol>
       <p class="small" id="sub-other-wrap"><a id="sub-other" href="#">Using a different kind of phone? Tap here instead.</a></p>
     </div>
+
+    <h2 class="crew-h2">Your units</h2>
+    <p class="crew-note">Each unit always has the same color, here and on your phone calendar.</p>
+    <div class="crew-key" id="crew-key"></div>
 
     <h2 class="crew-h2">Coming up</h2>
     <div id="crew-list" aria-live="polite"><p>Loading the schedule&hellip; this can take up to 15 seconds. Keep this page open.</p></div>
@@ -96,6 +100,19 @@
     if (diff === 1) return { big: "TOMORROW", small: full };
     return { big: d.toLocaleDateString("en-US", { weekday: "long" }), small: d.toLocaleDateString("en-US", { month: "long", day: "numeric" }) };
   }
+  // One color per unit, everywhere (matches the colored dot on the phone calendar). Red stays for SAME DAY only.
+  var UNITS = {
+    "fort-lauderdale": [["Unit 103", "#1f6fd1", "\uD83D\uDD35"], ["Unit 107", "#1e8c4e", "\uD83D\uDFE2"]],
+    "pittsburgh": [["Unit A", "#7b3fb5", "\uD83D\uDFE3"], ["Unit B", "#d9731a", "\uD83D\uDFE0"]]
+  };
+  function unitOf(name) {
+    var all = UNITS["fort-lauderdale"].concat(UNITS.pittsburgh), n = String(name);
+    for (var i = 0; i < all.length; i++) if (n.indexOf(all[i][0]) >= 0) return all[i];
+    return [n.replace(/^[^A-Za-z0-9]+/, ""), "", ""];
+  }
+  function pill(u) { return '<span class="crew-unit"' + (u[1] ? ' style="--unit:' + u[1] + '"' : "") + '>' + (u[2] ? u[2] + " " : "") + esc(u[0]) + '</span>'; }
+  document.getElementById("crew-key").innerHTML = (UNITS[crew] || []).map(pill).join("");
+
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function draw(data) {
@@ -110,9 +127,10 @@
       var when = c.sameDay ? "<b>Clean 11 AM to 3 PM.</b> New guests arrive at 3 PM."
         : "Clean after 11 AM. " + (c.next ? "Next guests: " + esc(day(c.next).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })) + "."
         : "No next guests booked yet.");
-      html += '<li class="crew-li' + (c.sameDay ? " same" : "") + '">' +
+      var u = unitOf(c.name);
+      html += '<li class="crew-li' + (c.sameDay ? " same" : "") + '"' + (u[1] ? ' style="--unit:' + u[1] + '"' : "") + '>' +
         '<div class="crew-d"><span class="crew-d-big">' + esc(l.big) + '</span><span class="crew-d-small">' + esc(l.small) + '</span></div>' +
-        '<div class="crew-what"><span class="crew-home">' + esc(c.name) + '</span>' + (c.sameDay ? ' <span class="crew-tag">SAME DAY</span>' : "") +
+        '<div class="crew-what">' + pill(u) + (c.sameDay ? ' <span class="crew-tag">SAME DAY</span>' : "") +
         '<span class="crew-next">' + when + '</span></div></li>';
     });
     box.innerHTML = html + "</ul><p class=\"small\">This list updates by itself every hour.</p>";

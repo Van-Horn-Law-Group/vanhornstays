@@ -389,6 +389,11 @@ figure.rev{margin:0}
 .crew-home{font-weight:600;font-size:1.1rem;color:var(--ink)}
 .crew-next{display:block;margin-top:.2rem}
 .crew-tag{display:inline-block;background:#c0392b;color:#fff;font-size:.78rem;font-weight:600;letter-spacing:.05em;border-radius:6px;padding:.1rem .5rem;vertical-align:2px}
+.crew-li{border-left-width:12px;border-left-color:var(--unit,var(--line))}
+.crew-li.same{border-left:12px solid var(--unit,#c0392b)}
+.crew-unit{display:inline-block;background:var(--unit,var(--navy));color:#fff;font-weight:600;font-size:1.15rem;border-radius:8px;padding:.15rem .7rem}
+.crew-key{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1rem}
+.crew-key .crew-unit{font-size:1.25rem;padding:.4rem 1rem}
 .crew-help{background:var(--sand);border-radius:var(--radius);padding:1rem 1.2rem;margin:2rem 0 1rem}
 .crew-help p{margin:0}
 .crew-switch{text-align:center}
