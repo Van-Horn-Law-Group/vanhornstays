@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "rule": "Direct rates sit about 10% under each home's listing price. Season keys match the sync script's SEASONS. Cleaning is per stay. The weekly vanhornstays monitor updates the Evolve homes; Colee is set from Airbnb by hand.",
   "homes": {
     "colee-hammock-canal-home": {
-      "rate": { "regular": 140, "high": 250, "holiday": 315 },
+      "rate": { "regular": 140, "high": 170, "holiday": 315 },
       "cleaning": 100,
-      "listing": { "source": "airbnb", "url": "https://www.airbnb.com/rooms/1005110515500436097", "checked": "2026-12-14",
-        "samples": [ "May 10-13 2027: $581.25 for 3 nights before taxes (after host discount)", "Feb 10-13 2027: $949 for 3 nights" ] }
+      "listing": { "source": "airbnb", "url": "https://www.airbnb.com/rooms/1005110515500436097", "checked": "2026-12-21",
+        "samples": [ "Feb 7-10 2027: $677.30 for 3 nights before taxes (after host discount)", "Apr 16-19 2027: $809.05 for 3 nights before taxes (after host discount)" ] }
     },
     "canal-front-gazebo-condo": {
       "rate": { "regular": 170, "high": 235, "holiday": 300 },
