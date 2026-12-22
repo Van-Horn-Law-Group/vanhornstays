@@ -1,27 +1,88 @@
 {
   "updated": "2026-12-21",
-  "rule": "Direct rates sit about 10% under each home's listing price. Season keys match the sync script's SEASONS. Cleaning is per stay. The weekly vanhornstays monitor updates the Evolve homes; Colee is set from Airbnb by hand.",
+  "rule": "Colee: 'nightly' is the direct price for each day of each month, 10% under Airbnb's own price for that night and never below $160 (tools/direct_rates.py; Chad 12/21/2026). Never go back to flat season prices for Colee: 'rate' is only the fallback for a night with no 'nightly' price. The three Evolve homes keep season rates about 10% under the Evolve listing; the weekly vanhornstays monitor updates those. Season keys match the sync script's SEASONS. Cleaning is per stay. 'stay' applies to all four homes.",
+  "stay": {
+    "minNights": 2,
+    "weekNights": 7,
+    "weekOff": 0.1,
+    "monthNights": 28,
+    "monthOff": 0.15
+  },
   "homes": {
     "colee-hammock-canal-home": {
-      "rate": { "regular": 140, "high": 170, "holiday": 315 },
+      "rate": {
+        "regular": 160,
+        "high": 235,
+        "holiday": 300
+      },
       "cleaning": 100,
-      "listing": { "source": "airbnb", "url": "https://www.airbnb.com/rooms/1005110515500436097", "checked": "2026-12-21",
-        "samples": [ "Feb 7-10 2027: $677.30 for 3 nights before taxes (after host discount)", "Apr 16-19 2027: $809.05 for 3 nights before taxes (after host discount)" ] }
+      "listing": {
+        "source": "airbnb",
+        "url": "https://www.airbnb.com/rooms/1005110515500436097",
+        "checked": "2026-12-21",
+        "samples": [
+          "Airbnb host calendar, night by night"
+        ]
+      },
+      "nightly": {
+        "2026-12": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 162, 176, 249, 301, 306, 405, 306, 300, 300, 300, 247],
+        "2027-01": [364, 405, 306, 162, 176, 249, 274, 326, 346, 251, 173, 171, 212, 249, 326, 346, 306, 186, 181, 196, 238, 346, 346, 252, 206, 197, 211, 238, 285, 288, 195],
+        "2027-02": [184, 166, 176, 200, 346, 353, 191, 188, 195, 216, 266, 406, 424, 314, 248, 230, 241, 249, 346, 356, 217, 200, 196, 209, 242, 366, 378, 207, 0, 0, 0],
+        "2027-03": [193, 194, 197, 244, 349, 355, 233, 205, 207, 214, 253, 343, 356, 231, 217, 242, 213, 256, 336, 340, 238, 219, 225, 254, 299, 371, 376, 272, 230, 220, 219],
+        "2027-04": [283, 338, 335, 233, 179, 176, 181, 203, 281, 277, 186, 166, 164, 166, 183, 271, 269, 174, 160, 160, 161, 199, 304, 296, 195, 188, 188, 193, 202, 275, 0],
+        "2027-05": [274, 190, 163, 160, 160, 160, 216, 223, 160, 160, 160, 160, 161, 223, 236, 160, 160, 160, 160, 160, 220, 235, 160, 160, 160, 160, 160, 212, 225, 188, 160],
+        "2027-06": [179, 179, 184, 192, 193, 184, 160, 160, 160, 160, 195, 204, 160, 160, 160, 160, 183, 196, 203, 163, 160, 160, 160, 175, 218, 231, 172, 160, 160, 160, 0],
+        "2027-07": [173, 223, 242, 210, 160, 160, 160, 162, 221, 236, 160, 160, 160, 160, 160, 229, 238, 160, 207, 207, 209, 214, 222, 234, 160, 160, 160, 160, 160, 224, 232],
+        "2027-08": [160, 160, 160, 160, 160, 217, 223, 160, 160, 160, 160, 160, 196, 203, 160, 160, 160, 160, 160, 186, 191, 160, 160, 160, 160, 160, 163, 168, 160, 160, 160],
+        "2027-09": [160, 160, 171, 170, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 163, 163, 160, 160, 160, 160, 160, 161, 164, 160, 160, 160, 160, 160, 0],
+        "2027-10": [168, 172, 160, 160, 160, 160, 160, 200, 208, 183, 160, 160, 160, 160, 198, 213, 160, 160, 160, 160, 160, 212, 224, 160, 160, 195, 200, 206, 228, 247, 204],
+        "2027-11": [160, 160, 161, 172, 228, 242, 163, 160, 160, 166, 174, 242, 252, 160, 160, 160, 160, 171, 248, 264, 161, 160, 160, 193, 201, 291, 287, 166, 160, 160, 0],
+        "2027-12": [165, 182, 273, 288, 178, 160, 160, 160, 175, 273, 291, 196, 167, 177, 189, 208, 299, 302, 237, 230, 233, 242, 242, 262, 271, 268, 271, 281, 294, 316, 349]
+      }
     },
     "canal-front-gazebo-condo": {
-      "rate": { "regular": 170, "high": 235, "holiday": 300 },
+      "rate": {
+        "regular": 170,
+        "high": 235,
+        "holiday": 300
+      },
       "cleaning": 110,
-      "listing": { "source": "evolve", "url": "https://evolve.com/vacation-rentals/us/fl/fort-lauderdale/471844", "avgNightly": 215, "checked": "2026-12-14" }
+      "listing": {
+        "source": "evolve",
+        "url": "https://evolve.com/vacation-rentals/us/fl/fort-lauderdale/471844",
+        "avgNightly": 215,
+        "checked": "2026-12-14"
+      }
     },
     "shadyside-suite-a": {
-      "rate": { "low": 140, "regular": 170, "high": 215, "holiday": 235 },
+      "rate": {
+        "low": 140,
+        "regular": 170,
+        "high": 215,
+        "holiday": 235
+      },
       "cleaning": 90,
-      "listing": { "source": "evolve", "url": "https://evolve.com/vacation-rentals/us/pa/pittsburgh/466977", "avgNightly": 205, "checked": "2026-12-14" }
+      "listing": {
+        "source": "evolve",
+        "url": "https://evolve.com/vacation-rentals/us/pa/pittsburgh/466977",
+        "avgNightly": 205,
+        "checked": "2026-12-14"
+      }
     },
     "shadyside-suite-b": {
-      "rate": { "low": 115, "regular": 145, "high": 185, "holiday": 200 },
+      "rate": {
+        "low": 115,
+        "regular": 145,
+        "high": 185,
+        "holiday": 200
+      },
       "cleaning": 85,
-      "listing": { "source": "evolve", "url": "https://evolve.com/vacation-rentals/us/pa/pittsburgh/466978", "avgNightly": 174, "checked": "2026-12-14" }
+      "listing": {
+        "source": "evolve",
+        "url": "https://evolve.com/vacation-rentals/us/pa/pittsburgh/466978",
+        "avgNightly": 174,
+        "checked": "2026-12-14"
+      }
     }
   }
 }

@@ -116,6 +116,10 @@
       ["name", "email", "phone", "stay", "arrive", "depart", "guests", "pets", "message"].forEach(function (k) {
         f[k] = form.elements[k] ? form.elements[k].value.trim() : "";
       });
+      if (f.arrive && f.depart && nightsBetween(f.arrive, f.depart) < MIN_NIGHTS) {
+        say("err", "Our homes have a two-night minimum. Please pick a later check-out day.");
+        return;
+      }
       if (!f.name || !f.email || !/^\S+@\S+\.\S+$/.test(f.email)) {
         say("err", "Please add your name and a valid email so we can reply.");
         return;
@@ -179,7 +183,11 @@
       .then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok) throw new Error("estimate"); return j; });
   }
   function estText(q) {
-    var parts = q.groups.map(function (g) { return g.n + (g.n === 1 ? " night" : " nights") + " at " + money(g.rate) + " (" + g.label + ")"; });
+    // Colee is priced night by night, so a week can hold seven prices: past two, show the average.
+    var parts = q.groups.length > 2
+      ? [q.nights + " nights averaging " + money(Math.round(q.nightly / q.nights))]
+      : q.groups.map(function (g) { return g.n + (g.n === 1 ? " night" : " nights") + " at " + money(g.rate) + (g.label ? " (" + g.label + ")" : ""); });
+    if (q.discount) parts.push(Math.round(q.discountPct * 100) + "% off for " + (q.nights >= 28 ? "a month or more" : "a week or more") + ", minus " + money(q.discount));
     parts.push("cleaning " + money(q.cleaning));
     if (q.pet) parts.push("pet fee " + money(q.pet));
     parts.push("hotel taxes " + money(q.tax));
@@ -192,6 +200,19 @@
   function rangeFree(ranges, a, b) { return !ranges.some(function (r) { return a < r[1] && r[0] < b; }); }
   function nightsBetween(a, b) { return Math.round((parseYmd(b) - parseYmd(a)) / 86400000); }
   function pretty(s) { return parseYmd(s).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); }
+  var MIN_NIGHTS = 2;   // direct stays, all four homes (Chad, 12/21/2026)
+  // "From" price beside each home: read from rates.json, so it never goes stale.
+  var fromEls = document.querySelectorAll("[data-from]");
+  if (fromEls.length) fetch("/rates.json").then(function (r) { return r.json(); }).then(function (j) {
+    var now = ymd(new Date()).slice(0, 7);
+    Array.prototype.forEach.call(fromEls, function (el) {
+      var h = j.homes[el.getAttribute("data-from")], all = [];
+      if (!h) return;
+      if (h.nightly) Object.keys(h.nightly).forEach(function (m) { if (m >= now) h.nightly[m].forEach(function (n) { if (n) all.push(n); }); });
+      if (!all.length) Object.keys(h.rate).forEach(function (k) { all.push(h.rate[k]); });
+      if (all.length) el.querySelector("b").textContent = money(Math.min.apply(null, all));
+    });
+  }).catch(function () {});
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
   Array.prototype.forEach.call(document.querySelectorAll(".avail[data-home]"), function (box) {
@@ -217,6 +238,7 @@
           // A booked night can still be someone's checkout day.
           dis = !(sel.a && !sel.b && s > sel.a && rangeFree(ranges, sel.a, s));
         }
+        if (sel.a && !sel.b && s > sel.a && nightsBetween(sel.a, s) < MIN_NIGHTS) dis = true;
         if (sel.a && s === sel.a) cls += " sel";
         if (sel.b && s === sel.b) cls += " sel";
         if (sel.a && sel.b && s > sel.a && s < sel.b) cls += " in";
@@ -235,7 +257,7 @@
           ' · open on our calendar <a class="btn btn-primary btn-sm" href="' + link() + '">Request these dates</a>' +
           '<span class="cal-est">Working out your total&hellip;</span>';
       } else if (sel.a) {
-        summary = "Check-in " + pretty(sel.a) + ". Now pick your check-out day.";
+        summary = "Check-in " + pretty(sel.a) + ". Now pick your check-out day, " + MIN_NIGHTS + " nights or more.";
       } else {
         summary = "Pick your check-in day, then your check-out day.";
       }
@@ -251,7 +273,7 @@
           var el = box.querySelector(".cal-est");
           if (!el || sel.a + sel.b !== want) return;
           el.innerHTML = "<b>Estimated total " + money(q.total) + "</b>: " + estText(q) +
-            ". Dogs add $25 each plus tax. No booking-site service fee. We confirm the exact total by email.";
+            ". Dogs add $25 each plus tax. No booking-site service fee. Full refund if you cancel 14 days or more before check-in. We confirm the exact total by email.";
         }).catch(function () { var el = box.querySelector(".cal-est"); if (el) el.textContent = "We'll send your total by email."; });
       }
     }
@@ -281,6 +303,7 @@
       if (!note) return;
       var keys = HOME_KEYS[form.elements["stay"].value], a = arr.value, b = dep.value;
       if (!keys || !okDate(a) || !okDate(b) || b <= a) { note.textContent = ""; note.className = "full avail-note"; return; }
+      if (nightsBetween(a, b) < MIN_NIGHTS) { note.textContent = "Our homes have a two-night minimum. Please pick a later check-out day."; note.className = "full avail-note taken"; return; }
       loadAvail().then(function (busy) {
         var open = keys.every(function (k) { return rangeFree(busy[k] || [], a, b); });
         note.className = "full avail-note " + (open ? "open" : "taken");

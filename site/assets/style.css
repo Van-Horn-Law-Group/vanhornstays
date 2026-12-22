@@ -247,7 +247,6 @@ section{position:relative}
   .strip ul{grid-template-columns:repeat(2,1fr);row-gap:1.4rem}
   .gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 140px 140px}
   .gallery button:first-child{grid-column:1/-1;grid-row:auto}
-  .gallery button:nth-child(n+4){display:none}
   .amen{columns:1}
   .form{grid-template-columns:1fr}
   .pair .pic:nth-child(2){margin-top:1rem}
@@ -398,3 +397,5 @@ figure.rev{margin:0}
 .crew-help p{margin:0}
 .crew-switch{text-align:center}
 @media (max-width:560px){.crew-li{grid-template-columns:1fr;gap:.3rem}.crew-d-big,.crew-d-small{display:inline;margin-right:.4rem}}
+.book .from{margin:.1rem 0 .6rem;color:var(--navy);font-size:1.05rem}.book .from b{font-size:1.5rem;font-weight:600}
+.cal-est .off{color:#2f6b43;font-weight:600}
